@@ -11,3 +11,5 @@ venv/
 .idea/
 .vscode/
 .DS_Store
+# Scratch runs (final runs are committed)
+results/scratch/
