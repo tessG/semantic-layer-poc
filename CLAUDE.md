@@ -31,7 +31,7 @@ Do not edit the data files without being asked: they are the experimental materi
 - **Agent A:** system prompt = shared instructions + `policy.md` + the three CSV files as text.
 - **Agent B:** system prompt = shared instructions + `policy.md` + `vvs.ttl` as text.
 
-Everything else must be identical: model, temperature, max tokens, shared instructions, question wording. No tools for either agent; all data is in the prompt. The only difference between conditions is the data section.
+Everything else must be identical: model, effort, max tokens, shared instructions, question wording. No tools for either agent; all data is in the prompt. The only difference between conditions is the data section.
 
 Known, intended asymmetry: the ERP↔catalogue link (`owl:sameAs`) is the one fact B gets that A must work out itself. Making such links explicit is the work an ontology does, so it is part of what is tested.
 
@@ -76,7 +76,7 @@ A Python script that:
 
 Conventions:
 - API key in `.env` as `ANTHROPIC_API_KEY`, loaded with `python-dotenv`. Never commit `.env`.
-- Model and temperature set in one config place, used by both conditions.
+- Model, effort and max tokens set in one config place, used by both conditions.
 - Keep it simple: one script or a few small modules, no framework.
 - Scratch runs go in `results/scratch/` (gitignored); final runs are committed.
 
