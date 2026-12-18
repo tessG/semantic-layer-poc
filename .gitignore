@@ -1,0 +1,13 @@
+# Hemmeligheder – vigtigst!
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store

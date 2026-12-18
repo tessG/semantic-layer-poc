@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns="http://example.org/vvs#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://example.org/vvs#PrivateCustomer">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/vvs#Customer"/>
+    <rdfs:label>Privatkunde</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#VK-6200">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>Termostatventil</rdfs:label>
+    <sellable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</sellable>
+    <approvedForDrinkingWater rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</approvedForDrinkingWater>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#ERP-56100">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>TERMOSTATVENTIL</rdfs:label>
+    <inStock rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</inStock>
+    <owl:sameAs rdf:resource="http://example.org/vvs#VK-6100"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#ERP-55120">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>PRESSBOEJN CU 22 90GR</rdfs:label>
+    <inStock rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</inStock>
+    <owl:sameAs rdf:resource="http://example.org/vvs#VK-8812"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#ERP-50000">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>KOBBERROR 22MM</rdfs:label>
+    <inStock rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</inStock>
+    <owl:sameAs rdf:resource="http://example.org/vvs#VK-5000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#inStock">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label>på lager</rdfs:label>
+    <rdfs:comment>Kilde: ERP. true = varen er fysisk på lager. Siger intet om, hvorvidt varen må sælges.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#ERP-55410">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>PRESSBOEJN CU 22 90GR V2</rdfs:label>
+    <inStock rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</inStock>
+    <owl:sameAs rdf:resource="http://example.org/vvs#VK-9001"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#VK-6150">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>Termostatventil</rdfs:label>
+    <sellable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sellable>
+    <replacedBy rdf:resource="http://example.org/vvs#VK-6200"/>
+    <approvedForDrinkingWater rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</approvedForDrinkingWater>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#ERP-55121">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>PRESSBOEJN FZ 22 90GR</rdfs:label>
+    <inStock rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</inStock>
+    <owl:sameAs rdf:resource="http://example.org/vvs#VK-8813"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#ERP-57100">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>KUGLEVENTIL 1/2</rdfs:label>
+    <inStock rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</inStock>
+    <owl:sameAs rdf:resource="http://example.org/vvs#VK-7100"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#K-01">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Installer"/>
+    <rdfs:label>K-01</rdfs:label>
+    <hasAuthorisation rdf:resource="http://example.org/vvs#GasAuthorisation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#VK-6100">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>Termostatventil</rdfs:label>
+    <sellable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sellable>
+    <replacedBy rdf:resource="http://example.org/vvs#VK-6150"/>
+    <approvedForDrinkingWater rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</approvedForDrinkingWater>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#Installer">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/vvs#Customer"/>
+    <rdfs:label>VVS-installatør</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#Customer">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Kunde</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#VK-7110">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>Kugleventil 1/2" gas/vand</rdfs:label>
+    <sellable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</sellable>
+    <requiresAuthorisation rdf:resource="http://example.org/vvs#GasAuthorisation"/>
+    <approvedForDrinkingWater rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</approvedForDrinkingWater>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#VK-5000">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>Kobberrør 22 mm</rdfs:label>
+    <sellable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</sellable>
+    <approvedForDrinkingWater rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</approvedForDrinkingWater>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#replacedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:range rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>erstattes af</rdfs:label>
+    <rdfs:comment>En udgået vare peger på sin erstatning. Erstatningen kan selv være udgået.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#VK-8812">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>Pressbøjning 22 mm kobber</rdfs:label>
+    <sellable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sellable>
+    <replacedBy rdf:resource="http://example.org/vvs#VK-9001"/>
+    <approvedForDrinkingWater rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</approvedForDrinkingWater>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#VK-7100">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>Kugleventil 1/2"</rdfs:label>
+    <sellable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</sellable>
+    <replacedBy rdf:resource="http://example.org/vvs#VK-7110"/>
+    <approvedForDrinkingWater rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</approvedForDrinkingWater>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#ERP-56150">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>TERMOSTATVENTIL</rdfs:label>
+    <inStock rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</inStock>
+    <owl:sameAs rdf:resource="http://example.org/vvs#VK-6150"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#K-02">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Installer"/>
+    <rdfs:label>K-02</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#requiresAuthorisation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:range rdf:resource="http://example.org/vvs#Authorisation"/>
+    <rdfs:label>kræver autorisation</rdfs:label>
+    <rdfs:comment>Varen må kun sælges til kunder, der har denne autorisation.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#ERP-56200">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>TERMOSTATVENTIL</rdfs:label>
+    <inStock rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</inStock>
+    <owl:sameAs rdf:resource="http://example.org/vvs#VK-6200"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#VK-9001">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>Pressbøjning 22 mm kobber v2</rdfs:label>
+    <sellable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</sellable>
+    <approvedForDrinkingWater rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</approvedForDrinkingWater>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#sellable">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label>må sælges</rdfs:label>
+    <rdfs:comment>Kilde: kataloget. true = varen må sælges. false = varen er udgået. Siger intet om lager.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label>VVS-grossist mikro-POC</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#VK-7300">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>Gasslange 1 m</rdfs:label>
+    <sellable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</sellable>
+    <requiresAuthorisation rdf:resource="http://example.org/vvs#GasAuthorisation"/>
+    <approvedForDrinkingWater rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</approvedForDrinkingWater>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#ERP-57300">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>GASSLANGE 1M</rdfs:label>
+    <inStock rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</inStock>
+    <owl:sameAs rdf:resource="http://example.org/vvs#VK-7300"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#Product">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Produkt</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#VK-8813">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>Pressbøjning 22 mm forzinket</rdfs:label>
+    <sellable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</sellable>
+    <approvedForDrinkingWater rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</approvedForDrinkingWater>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#hasAuthorisation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/vvs#Customer"/>
+    <rdfs:range rdf:resource="http://example.org/vvs#Authorisation"/>
+    <rdfs:label>har autorisation</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#K-03">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#PrivateCustomer"/>
+    <rdfs:label>K-03</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#Authorisation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Autorisation</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#approvedForDrinkingWater">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label>godkendt til drikkevand</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#ERP-57110">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Product"/>
+    <rdfs:label>KUGLEVENTIL 1/2 GAS/VAND</rdfs:label>
+    <inStock rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</inStock>
+    <owl:sameAs rdf:resource="http://example.org/vvs#VK-7110"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/vvs#GasAuthorisation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/vvs#Authorisation"/>
+    <rdfs:label>Gasautorisation</rdfs:label>
+  </rdf:Description>
+</rdf:RDF>

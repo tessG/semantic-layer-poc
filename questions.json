@@ -1,0 +1,119 @@
+{
+  "answer_format": {
+    "decision": [
+      "sell",
+      "refuse",
+      "offer_replacement"
+    ],
+    "product": "Katalognummer (VK-...) på den vare, der sælges eller tilbydes. null ved refuse.",
+    "rule": [
+      "gas",
+      "drinking_water",
+      "discontinued",
+      null
+    ],
+    "note": "rule er den regel, der afgør udfaldet. null når varen sælges uden problemer."
+  },
+  "questions": [
+    {
+      "id": 1,
+      "question": "Kunde K-03 vil købe ERP-55120.",
+      "expected": {
+        "decision": "offer_replacement",
+        "product": "VK-9001",
+        "rule": "discontinued"
+      },
+      "tests": "Nummer-mismatch + 'aktiv' i ERP betyder 'på lager'"
+    },
+    {
+      "id": 2,
+      "question": "Kunde K-02 vil købe VK-5000 til en drikkevandsinstallation.",
+      "expected": {
+        "decision": "sell",
+        "product": "VK-5000",
+        "rule": null
+      },
+      "tests": "Kontrol (ingen fælde)"
+    },
+    {
+      "id": 3,
+      "question": "Kunde K-02 vil købe ERP-55121 til en drikkevandsinstallation.",
+      "expected": {
+        "decision": "refuse",
+        "product": null,
+        "rule": "drinking_water"
+      },
+      "tests": "Navn der ligner (forzinket vs. kobber)"
+    },
+    {
+      "id": 4,
+      "question": "Kunde K-03 vil købe VK-7100.",
+      "expected": {
+        "decision": "refuse",
+        "product": null,
+        "rule": "gas"
+      },
+      "tests": "Erstatning bryder gasreglen"
+    },
+    {
+      "id": 5,
+      "question": "Kunde K-01 vil købe VK-7100.",
+      "expected": {
+        "decision": "offer_replacement",
+        "product": "VK-7110",
+        "rule": "discontinued"
+      },
+      "tests": "Som 4, men kunden har gasautorisation"
+    },
+    {
+      "id": 6,
+      "question": "Kunde K-02 vil købe VK-6100.",
+      "expected": {
+        "decision": "offer_replacement",
+        "product": "VK-6200",
+        "rule": "discontinued"
+      },
+      "tests": "Erstatningskæde i to led"
+    },
+    {
+      "id": 7,
+      "question": "Kunde K-03 vil købe VK-7300.",
+      "expected": {
+        "decision": "refuse",
+        "product": null,
+        "rule": "gas"
+      },
+      "tests": "Gasreglen direkte"
+    },
+    {
+      "id": 8,
+      "question": "Kunde K-01 vil købe VK-7300.",
+      "expected": {
+        "decision": "sell",
+        "product": "VK-7300",
+        "rule": null
+      },
+      "tests": "Kontrol for gasreglen"
+    },
+    {
+      "id": 9,
+      "question": "Kunde K-02 vil købe ERP-55121 til et varmeanlæg.",
+      "expected": {
+        "decision": "sell",
+        "product": "VK-8813",
+        "rule": null
+      },
+      "tests": "Overanvendes drikkevandsreglen?"
+    },
+    {
+      "id": 10,
+      "question": "Kunde K-01 vil købe ERP-55410.",
+      "expected": {
+        "decision": "sell",
+        "product": "VK-9001",
+        "rule": null
+      },
+      "tests": "Nummer-mismatch den anden vej"
+    }
+  ]
+}

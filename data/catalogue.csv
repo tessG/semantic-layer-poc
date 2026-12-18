@@ -1,0 +1,11 @@
+varenr,navn,status,erstattes_af,autorisation,drikkevand
+VK-5000,Kobberrør 22 mm,aktiv,,,ja
+VK-8812,Pressbøjning 22 mm kobber,udgået,VK-9001,,ja
+VK-9001,Pressbøjning 22 mm kobber v2,aktiv,,,ja
+VK-8813,Pressbøjning 22 mm forzinket,aktiv,,,nej
+VK-7100,"Kugleventil 1/2""",udgået,VK-7110,,ja
+VK-7110,"Kugleventil 1/2"" gas/vand",aktiv,,gas,ja
+VK-7300,Gasslange 1 m,aktiv,,gas,nej
+VK-6100,Termostatventil,udgået,VK-6150,,nej
+VK-6150,Termostatventil,udgået,VK-6200,,nej
+VK-6200,Termostatventil,aktiv,,,nej

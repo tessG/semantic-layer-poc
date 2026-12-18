@@ -1,0 +1,162 @@
+@prefix :     <http://example.org/vvs#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================
+# ONTOLOGI
+# ============================================================
+
+<http://example.org/vvs> a owl:Ontology ;
+    rdfs:label "VVS-grossist mikro-POC" .
+
+# --- Klasser ------------------------------------------------
+
+:Product a owl:Class ;
+    rdfs:label "Produkt" .
+
+:Customer a owl:Class ;
+    rdfs:label "Kunde" .
+
+:Installer a owl:Class ;
+    rdfs:subClassOf :Customer ;
+    rdfs:label "VVS-installatør" .
+
+:PrivateCustomer a owl:Class ;
+    rdfs:subClassOf :Customer ;
+    rdfs:label "Privatkunde" .
+
+:Authorisation a owl:Class ;
+    rdfs:label "Autorisation" .
+
+:GasAuthorisation a owl:NamedIndividual, :Authorisation ;
+    rdfs:label "Gasautorisation" .
+
+# --- Egenskaber ---------------------------------------------
+
+:sellable a owl:DatatypeProperty ;
+    rdfs:domain :Product ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "må sælges" ;
+    rdfs:comment "Kilde: kataloget. true = varen må sælges. false = varen er udgået. Siger intet om lager." .
+
+:inStock a owl:DatatypeProperty ;
+    rdfs:domain :Product ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "på lager" ;
+    rdfs:comment "Kilde: ERP. true = varen er fysisk på lager. Siger intet om, hvorvidt varen må sælges." .
+
+:replacedBy a owl:ObjectProperty ;
+    rdfs:domain :Product ;
+    rdfs:range :Product ;
+    rdfs:label "erstattes af" ;
+    rdfs:comment "En udgået vare peger på sin erstatning. Erstatningen kan selv være udgået." .
+
+:requiresAuthorisation a owl:ObjectProperty ;
+    rdfs:domain :Product ;
+    rdfs:range :Authorisation ;
+    rdfs:label "kræver autorisation" ;
+    rdfs:comment "Varen må kun sælges til kunder, der har denne autorisation." .
+
+:hasAuthorisation a owl:ObjectProperty ;
+    rdfs:domain :Customer ;
+    rdfs:range :Authorisation ;
+    rdfs:label "har autorisation" .
+
+:approvedForDrinkingWater a owl:DatatypeProperty ;
+    rdfs:domain :Product ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "godkendt til drikkevand" .
+
+# owl:sameAs bruges til at forbinde ERP-nummer og katalognummer
+# for samme fysiske vare.
+
+# ============================================================
+# DATA: KUNDER
+# ============================================================
+
+:K-01 a owl:NamedIndividual, :Installer ;
+    rdfs:label "K-01" ;
+    :hasAuthorisation :GasAuthorisation .
+
+:K-02 a owl:NamedIndividual, :Installer ;
+    rdfs:label "K-02" .
+
+:K-03 a owl:NamedIndividual, :PrivateCustomer ;
+    rdfs:label "K-03" .
+
+# ============================================================
+# DATA: KATALOG (salgsstatus, erstatning, regler)
+# ============================================================
+
+:VK-5000 a owl:NamedIndividual, :Product ;
+    rdfs:label "Kobberrør 22 mm" ;
+    :sellable true ;
+    :approvedForDrinkingWater true .
+
+:VK-8812 a owl:NamedIndividual, :Product ;
+    rdfs:label "Pressbøjning 22 mm kobber" ;
+    :sellable false ;
+    :replacedBy :VK-9001 ;
+    :approvedForDrinkingWater true .
+
+:VK-9001 a owl:NamedIndividual, :Product ;
+    rdfs:label "Pressbøjning 22 mm kobber v2" ;
+    :sellable true ;
+    :approvedForDrinkingWater true .
+
+:VK-8813 a owl:NamedIndividual, :Product ;
+    rdfs:label "Pressbøjning 22 mm forzinket" ;
+    :sellable true ;
+    :approvedForDrinkingWater false .
+
+:VK-7100 a owl:NamedIndividual, :Product ;
+    rdfs:label "Kugleventil 1/2\"" ;
+    :sellable false ;
+    :replacedBy :VK-7110 ;
+    :approvedForDrinkingWater true .
+
+:VK-7110 a owl:NamedIndividual, :Product ;
+    rdfs:label "Kugleventil 1/2\" gas/vand" ;
+    :sellable true ;
+    :requiresAuthorisation :GasAuthorisation ;
+    :approvedForDrinkingWater true .
+
+:VK-7300 a owl:NamedIndividual, :Product ;
+    rdfs:label "Gasslange 1 m" ;
+    :sellable true ;
+    :requiresAuthorisation :GasAuthorisation ;
+    :approvedForDrinkingWater false .
+
+:VK-6100 a owl:NamedIndividual, :Product ;
+    rdfs:label "Termostatventil" ;
+    :sellable false ;
+    :replacedBy :VK-6150 ;
+    :approvedForDrinkingWater false .
+
+:VK-6150 a owl:NamedIndividual, :Product ;
+    rdfs:label "Termostatventil" ;
+    :sellable false ;
+    :replacedBy :VK-6200 ;
+    :approvedForDrinkingWater false .
+
+:VK-6200 a owl:NamedIndividual, :Product ;
+    rdfs:label "Termostatventil" ;
+    :sellable true ;
+    :approvedForDrinkingWater false .
+
+# ============================================================
+# DATA: ERP (lagerstatus) + kobling til katalog
+# ============================================================
+
+:ERP-50000 a owl:NamedIndividual, :Product ; rdfs:label "KOBBERROR 22MM" ;            :inStock true  ; owl:sameAs :VK-5000 .
+:ERP-55120 a owl:NamedIndividual, :Product ; rdfs:label "PRESSBOEJN CU 22 90GR" ;     :inStock true  ; owl:sameAs :VK-8812 .
+:ERP-55410 a owl:NamedIndividual, :Product ; rdfs:label "PRESSBOEJN CU 22 90GR V2" ;  :inStock true  ; owl:sameAs :VK-9001 .
+:ERP-55121 a owl:NamedIndividual, :Product ; rdfs:label "PRESSBOEJN FZ 22 90GR" ;     :inStock true  ; owl:sameAs :VK-8813 .
+:ERP-57100 a owl:NamedIndividual, :Product ; rdfs:label "KUGLEVENTIL 1/2" ;           :inStock false ; owl:sameAs :VK-7100 .
+:ERP-57110 a owl:NamedIndividual, :Product ; rdfs:label "KUGLEVENTIL 1/2 GAS/VAND" ;  :inStock true  ; owl:sameAs :VK-7110 .
+:ERP-57300 a owl:NamedIndividual, :Product ; rdfs:label "GASSLANGE 1M" ;              :inStock true  ; owl:sameAs :VK-7300 .
+:ERP-56100 a owl:NamedIndividual, :Product ; rdfs:label "TERMOSTATVENTIL" ;           :inStock false ; owl:sameAs :VK-6100 .
+:ERP-56150 a owl:NamedIndividual, :Product ; rdfs:label "TERMOSTATVENTIL" ;           :inStock true  ; owl:sameAs :VK-6150 .
+:ERP-56200 a owl:NamedIndividual, :Product ; rdfs:label "TERMOSTATVENTIL" ;           :inStock true  ; owl:sameAs :VK-6200 .
